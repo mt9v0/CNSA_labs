@@ -8,6 +8,7 @@ services:
     depends_on:
       - zoo
     expose:
+      - 5432
       - 8008
     ports:
       - 5433:5432
@@ -24,9 +25,8 @@ services:
     depends_on:
       - zoo
     expose:
-      - 8008
-    ports:
       - 5432
+      - 8008
     volumes:
       - pg-slave:/var/lib/postgresql/data
     command: patroni /postgres1.yml
